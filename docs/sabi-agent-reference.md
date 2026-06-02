@@ -1,6 +1,6 @@
 # Sabi Agent reference
 
-Source: https://arnavpanigrahi.com/posts/2026-05-27-building-sabi-agent/
+Source: https://github.com/notquite28/sabi-agent
 
 ## Project purpose
 

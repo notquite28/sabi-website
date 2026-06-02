@@ -182,6 +182,10 @@
     color: var(--copper);
   }
 
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
   .shimmer-text {
     position: relative;
     font-family: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
@@ -217,24 +221,81 @@
 @media (max-width: 760px) {
   .section-shell {
     width: min(100% - 1.25rem, var(--max));
-    padding-block: 4rem;
+    padding-block: 3.75rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
   }
 
   .two-column {
     grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .two-column.min-h-screen {
+    min-height: auto;
+  }
+
+  .display-title {
+    font-size: clamp(2.05rem, 12vw, 3.7rem);
+    letter-spacing: -0.05em;
+  }
+
+  .body-copy {
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-pin {
+    position: relative;
+    top: auto;
+  }
+
+  .two-column .shimmer-text {
+    display: none;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
   }
 
   .nav-shell {
-    align-items: flex-start;
-    padding: 0.85rem 0.75rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem;
+    padding: calc(0.62rem + env(safe-area-inset-top)) 0.6rem 0.62rem;
+  }
+
+  .nav-shell > button {
+    align-self: stretch;
+    min-height: 2.75rem;
+    font-size: 1rem;
   }
 
   .nav-links {
-    gap: 0.6rem 0.85rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.52rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .nav-link {
-    font-size: 0.68rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 0.58rem;
+    letter-spacing: 0.075em;
   }
 }
 

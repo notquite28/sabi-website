@@ -15,11 +15,20 @@ function drawCover(ctx: CanvasRenderingContext2D, video: HTMLVideoElement, width
   ctx.drawImage(video, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight)
 }
 
+function prefersStaticBackdrop() {
+  if (typeof window === 'undefined') return true
+  return (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    window.matchMedia('(prefers-reduced-data: reduce)').matches ||
+    window.matchMedia('(max-width: 760px)').matches
+  )
+}
+
 export default function HeroVideoScrub() {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fadeRef = useRef<HTMLDivElement>(null)
-  const [fallback, setFallback] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [fallback, setFallback] = useState(prefersStaticBackdrop)
 
   useEffect(() => {
     const container = containerRef.current
@@ -27,9 +36,9 @@ export default function HeroVideoScrub() {
     const fade = fadeRef.current
     if (!container || !canvas || !fade) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) {
-      fade.style.opacity = '0'
+    const staticBackdrop = prefersStaticBackdrop()
+    if (staticBackdrop) {
+      setFallback(true)
       return undefined
     }
 
@@ -136,8 +145,9 @@ export default function HeroVideoScrub() {
         className="absolute inset-0"
         style={{
           opacity: fallback ? 1 : 0.34,
-          background:
-            'radial-gradient(circle at 18% 20%, rgba(198,124,58,0.28), transparent 28rem), radial-gradient(circle at 82% 36%, rgba(91,173,146,0.18), transparent 34rem), linear-gradient(135deg, #020201, #100a05 48%, #000 100%)',
+          background: fallback
+            ? 'linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.78)), radial-gradient(circle at 52% 38%, rgba(91,173,146,0.2), transparent 15rem), url("/assets/copper-patina.jpg") center / cover'
+            : 'radial-gradient(circle at 18% 20%, rgba(198,124,58,0.28), transparent 28rem), radial-gradient(circle at 82% 36%, rgba(91,173,146,0.18), transparent 34rem), linear-gradient(135deg, #020201, #100a05 48%, #000 100%)',
         }}
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" style={{ opacity: fallback ? 0 : 0.72 }} />

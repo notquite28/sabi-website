@@ -72,21 +72,27 @@ export default function PreloadSection() {
             <div className="relative min-h-[280px] overflow-hidden md:min-h-[430px]">
               <img
                 src="/assets/copper-patina.jpg"
-                alt="Copper patina texture used as the Sabi visual preload"
-                className="preload-image h-full w-full object-cover"
+                alt=""
+                className="preload-image h-full w-full object-cover opacity-70"
                 decoding="async"
                 fetchPriority="high"
               />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,transparent_18%,rgba(0,0,0,0.62)_78%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.28),rgba(0,0,0,0.86)),radial-gradient(circle_at_45%_45%,transparent_10%,rgba(0,0,0,0.7)_76%)]" />
+              <div className="absolute inset-x-5 bottom-5 rounded border border-[rgba(91,173,146,0.22)] bg-black/72 p-4 font-mono text-[0.68rem] leading-5 text-[rgba(232,201,160,0.72)] shadow-2xl backdrop-blur-sm sm:inset-x-8 sm:bottom-8 sm:text-xs">
+                <p className="text-[var(--patina)]">$ sabi --resume</p>
+                <p><span className="text-[var(--copper)]">tool</span> read src/lib.rs</p>
+                <p><span className="text-[var(--copper)]">approval</span> edit diff before write</p>
+                <p><span className="text-[var(--copper)]">session</span> append JSONL event</p>
+              </div>
             </div>
 
             <div className="flex flex-col justify-center p-6 sm:p-9">
-              <p className="eyebrow mb-4">Preloaded texture</p>
+              <p className="eyebrow mb-4">Inspectable agent loop</p>
               <h2 id="preload-title" className="mb-5 text-[clamp(1.9rem,4vw,3.8rem)] font-black leading-[0.98] tracking-[-0.045em] text-[var(--parchment)]">
-                Copper, patina, rust, restraint.
+                Every risky move has a receipt.
               </h2>
               <p className="body-copy">
-                This is the visual material for the site: not a second video, not another heavy scene, just the copper-patina texture loaded early and used as a quiet bridge into the mechanics.
+                Sabi keeps the model turn legible: provider input, tool calls, approvals, diffs, and appended session events. The interface is built around the thing that matters — knowing what changed and why.
               </p>
             </div>
           </div>

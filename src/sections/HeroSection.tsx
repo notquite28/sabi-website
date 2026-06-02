@@ -14,10 +14,10 @@ export default function HeroSection() {
     mm.add(
       {
         reduceMotion: '(prefers-reduced-motion: reduce)',
-        motion: '(prefers-reduced-motion: no-preference)',
+        desktopMotion: '(min-width: 761px) and (prefers-reduced-motion: no-preference)',
       },
       (context) => {
-        if (context.conditions?.reduceMotion) {
+        if (!context.conditions?.desktopMotion) {
           gsap.set('.hero-reveal', { autoAlpha: 1, y: 0, scale: 1 })
           return undefined
         }
@@ -53,8 +53,8 @@ export default function HeroSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="hero" className="relative z-[2] h-screen overflow-hidden" aria-labelledby="hero-title">
-      <div className="hero-pin sticky top-0 flex h-screen items-center justify-center overflow-hidden px-4 text-center pointer-events-none">
+    <section ref={sectionRef} id="hero" className="relative z-[2] h-[100svh] min-h-[620px] overflow-hidden sm:h-screen" aria-labelledby="hero-title">
+      <div className="hero-pin sticky top-0 flex h-[100svh] min-h-[620px] items-center justify-center overflow-hidden px-4 text-center pointer-events-none sm:h-screen">
         <div className="hero-main-copy max-w-[1100px]">
           <p className="hero-reveal font-script mb-4 text-[clamp(1.8rem,4vw,3.8rem)] text-[var(--copper)] opacity-80" aria-hidden="true">
             錆
