@@ -4,6 +4,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const assetBase = import.meta.env.BASE_URL
+const patinaImage = `${assetBase}assets/copper-patina.jpg`
+const copperFlowVideo = `${assetBase}assets/copper-flow.mp4`
+
 function drawCover(ctx: CanvasRenderingContext2D, video: HTMLVideoElement, width: number, height: number) {
   const videoWidth = video.videoWidth
   const videoHeight = video.videoHeight
@@ -52,7 +56,7 @@ export default function HeroVideoScrub() {
     video.playsInline = true
     video.preload = 'auto'
     video.crossOrigin = 'anonymous'
-    video.src = './assets/copper-flow.mp4'
+    video.src = copperFlowVideo
 
     let ready = false
     let duration = 0
@@ -145,7 +149,7 @@ export default function HeroVideoScrub() {
         style={{
           opacity: fallback ? 1 : 0.34,
           background: fallback
-            ? 'linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.78)), radial-gradient(circle at 52% 38%, rgba(91,173,146,0.2), transparent 15rem), url("/assets/copper-patina.jpg") center / cover'
+            ? `linear-gradient(180deg, rgba(0,0,0,0.24), rgba(0,0,0,0.78)), radial-gradient(circle at 52% 38%, rgba(91,173,146,0.2), transparent 15rem), url("${patinaImage}") center / cover`
             : 'radial-gradient(circle at 18% 20%, rgba(198,124,58,0.28), transparent 28rem), radial-gradient(circle at 82% 36%, rgba(91,173,146,0.18), transparent 34rem), linear-gradient(135deg, #020201, #100a05 48%, #000 100%)',
         }}
       />

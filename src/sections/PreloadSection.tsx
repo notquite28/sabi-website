@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const patinaImage = `${import.meta.env.BASE_URL}assets/copper-patina.jpg`
+
 export default function PreloadSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
@@ -71,7 +73,7 @@ export default function PreloadSection() {
           <div className="grid md:grid-cols-[1.15fr_0.85fr]">
             <div className="relative min-h-[280px] overflow-hidden md:min-h-[430px]">
               <img
-                src="/assets/copper-patina.jpg"
+                src={patinaImage}
                 alt=""
                 className="preload-image h-full w-full object-cover opacity-70"
                 decoding="async"

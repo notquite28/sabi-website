@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const preloadImage = '/assets/copper-patina.jpg'
+const preloadImage = `${import.meta.env.BASE_URL}assets/copper-patina.jpg`
 
 export default function PreloadOverlay() {
   const [visible, setVisible] = useState(true)

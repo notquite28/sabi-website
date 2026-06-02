@@ -21,7 +21,6 @@ Sabi website is a Vite + React single-page landing site for the Sabi Rust coding
 - `src/shaders/`: shader strings for legacy/unused glass scene components.
 - `public/assets/`: deployed media (`copper-patina.jpg`, `copper-flow.mp4`, favicon source imagery, extra image assets).
 - `public/fonts/`: bundled `Geist-Variable.woff2` used by global CSS.
-- `docs/`: product/reference notes for the Sabi agent narrative.
 
 ## Development Commands
 
