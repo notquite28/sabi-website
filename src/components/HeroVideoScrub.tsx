@@ -38,7 +38,6 @@ export default function HeroVideoScrub() {
 
     const staticBackdrop = prefersStaticBackdrop()
     if (staticBackdrop) {
-      setFallback(true)
       return undefined
     }
 
